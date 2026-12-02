@@ -122,7 +122,13 @@ void DestroiABBusca(ABBusca **ab)
 
 void InsereValor(ABBusca **ab, int valor)
 {
-  /* TODO 1 */
+  if (*ab == NULL){
+    *ab = CriaNovoNo(valor);
+  } else if (valor < (*ab)->info){
+    InsereValor(&(*ab)->esq, valor);
+  } else {
+    InsereValor(&(*ab)->dir, valor);
+  }
 }
 
 /* ==================================================================
@@ -140,16 +146,25 @@ void InsereValor(ABBusca **ab, int valor)
 
 int BuscaValor(ABBusca *ab, int valor)
 {
-  /* TODO 2a */
-
+  while (ab != NULL){
+    if (valor < ab->info){
+      ab = ab->esq;
+    } else if (valor > ab->info){
+      ab = ab->dir;
+    } else {
+      return 1;
+    }
+  }
   return 0;
 }
 
 int MenorValor(ABBusca *ab)
 {
-  /* TODO 2b */
-
-  return 0;
+  while (ab->esq != NULL){
+    ab = ab->esq;
+  }
+  
+  return ab->info;
 }
 
 /* ==================================================================
@@ -180,7 +195,34 @@ int MenorValor(ABBusca *ab)
 
 void RemoveValor(ABBusca **ab, int valor)
 {
-  /* TODO 3 */
+  ABBusca **p = ab;
+  ABBusca *aux;
+  /* Encontra o nó */
+  while ((*p) != NULL && (*p)->info != valor){
+    if (valor < (*p)->info){
+      p = &(*p)->esq;
+    } else{
+      p = &(*p)->dir;
+    }
+  }
+
+  if ((*p) == NULL){
+    return;
+  }
+
+  /* remove o nó sem filho ou um so filho */
+  if ((*p)->esq == NULL){
+    aux = (*p);
+    (*p) = (*p)->dir;
+    free(aux);
+  } else if ((*p)->dir == NULL){
+    aux = (*p);
+    (*p) = (*p)->esq;
+    free(aux);
+  } else {
+    (*p)->info = MenorValor((*p)->dir);
+    RemoveValor(&(*p)->dir, (*p)->info);
+  }
 }
 
 /* ==================================================================
@@ -207,7 +249,15 @@ void RemoveValor(ABBusca **ab, int valor)
 
 void ImprimeKMenores(ABBusca *ab, int *k)
 {
-  /* TODO 4 */
+  if (ab==NULL || *k<0){
+    return;
+  }
+  ImprimeKMenores(ab->esq, k);
+  if (*k>0){
+    printf("%d ", ab->info);
+    (*k)--;
+  }
+  ImprimeKMenores(ab->dir, k);
 }
 
 /* ==================================================================

@@ -12,7 +12,7 @@ main: main.c
 # executa com um caso de teste:  make teste CASO=testes/aberto1.in
 CASO = testes/aberto1.in
 teste: main
-	./main < $(CASO)
+	.\main < $(CASO)
 
 # roda TODOS os casos abertos e compara com a saida esperada
 confere: main

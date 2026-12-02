@@ -233,9 +233,12 @@ int RemoveFilaNos(FilaNos *F, ArvoreBinaria **no)
 
 int Altura(ArvoreBinaria *T)
 {
-  /* TODO 1 */
+  if (T == NULL)
+    return 0;
 
-  return 0;
+  return 1 + MAX(Altura(T->esq), Altura(T->dir));
+  
+
 }
 
 /* ==================================================================
@@ -250,9 +253,15 @@ int Altura(ArvoreBinaria *T)
 
 int NumeroDeFolhas(ArvoreBinaria *T)
 {
-  /* TODO 2 */
+  if (T==NULL){
+    return 0;
+  }
 
-  return 0;
+  if (T->esq == NULL && T->dir == NULL){
+    return 1;
+  }
+
+  return NumeroDeFolhas(T->esq) + NumeroDeFolhas(T->dir);
 }
 
 /* ==================================================================
@@ -268,7 +277,14 @@ int NumeroDeFolhas(ArvoreBinaria *T)
 
 void Espelha(ArvoreBinaria *T)
 {
-  /* TODO 3 */
+  if (T!=NULL){
+    NoArvoreBinaria *aux;
+    aux = T->dir;
+    T->dir = T->esq;
+    T->esq = aux;
+    Espelha(T->esq);
+    Espelha(T->dir);
+  }
 }
 
 /* ==================================================================
@@ -293,7 +309,18 @@ void Espelha(ArvoreBinaria *T)
 
 void VisitaLargura(ArvoreBinaria *T, FilaNos *F)
 {
-  /* TODO 4 */
+  if (T!=NULL){
+    NoArvoreBinaria *aux;
+    InsereFilaNos(F, T);
+    while(!FilaNosVazia(F)){
+      RemoveFilaNos(F, &aux);
+      printf("%c ", aux->info);
+      if (aux->esq != NULL)
+        InsereFilaNos(F, aux->esq);
+      if (aux->dir != NULL)
+        InsereFilaNos(F, aux->dir);
+    }
+  }
 }
 
 /* ==================================================================

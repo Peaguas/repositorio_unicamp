@@ -13,7 +13,7 @@ main: main.c
 # CASO = testes/aberto1.in
 CASO = aberto1.txt
 teste: main
-	./main < $(CASO)
+	.\main < $(CASO)
 
 # roda TODOS os casos abertos e compara com a saida esperada
 confere: main
