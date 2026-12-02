@@ -125,14 +125,18 @@ int BuscaChaveArvB(ArvB *arv, int chave, NoArvB **achado, int *pos)
   if (arv==NULL)
     return 0;
 
-  for (int i = 0; i>arv->nregs; i++){
-    if (chave == arv->chave){
+  int i;
+  for (i = 0; i<arv->nregs; i++){
+    if (chave == arv->chave[i]){
+      *achado = arv;
+      *pos = i;
       return 1;
-    } else {
-      
+    } else if (chave < arv->chave[i]){
+      return BuscaChaveArvB(arv->filha[i], chave, achado, pos);
     }
   }
 
+  return BuscaChaveArvB(arv->filha[arv->nregs], chave, achado, pos);
 }
 
 /* ==================================================================
@@ -142,7 +146,7 @@ int BuscaChaveArvB(ArvB *arv, int chave, NoArvB **achado, int *pos)
 
 void InsereEmNo(NoArvB *no, int i, int chave, NoArvB *filha_dir)
 {
-  /* TODO 2 */
+    
 }
 
 /* ==================================================================

@@ -10,9 +10,9 @@ main: main.c
 	$(CC) $(CFLAGS) -o main main.c
 
 # executa com um caso de teste:  make teste CASO=testes/aberto1.txt
-CASO = testes/aberto1.txt
+CASO = testes\aberto1.txt
 teste: main
-	./main < $(CASO)
+	.\main < $(CASO)
 
 # roda TODOS os casos abertos e compara com a saida esperada
 confere: main
